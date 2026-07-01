@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-brand: #6366f1;
+    --color-yes: #10b981;
+    --color-no: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-900 text-white font-sans antialiased;
+    background: radial-gradient(ellipse at top left, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(49, 46, 129, 0.2) 0%, transparent 50%),
+                #0d0d1a;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-600;
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .glass {
+    background: rgba(26, 26, 62, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    @apply rounded-xl;
+  }
+
+  .glass-hover {
+    @apply glass transition-all duration-300;
+  }
+  .glass-hover:hover {
+    background: rgba(36, 36, 82, 0.7);
+    border-color: rgba(99, 102, 241, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.15);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-semibold px-5 py-2.5 rounded-lg 
+           transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+  }
+
+  .btn-yes {
+    @apply bg-yes-600 hover:bg-yes-500 text-white font-semibold px-5 py-2.5 rounded-lg 
+           transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+
+  .btn-no {
+    @apply bg-no-600 hover:bg-no-500 text-white font-semibold px-5 py-2.5 rounded-lg 
+           transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+
+  .btn-ghost {
+    @apply text-gray-300 hover:text-white hover:bg-surface-700 font-medium px-4 py-2 rounded-lg 
+           transition-all duration-200;
+  }
+
+  /* Status badges */
+  .badge-open {
+    @apply bg-yes-500/20 text-yes-400 border border-yes-500/30 text-xs font-semibold px-2.5 py-0.5 rounded-full;
+  }
+  .badge-locked {
+    @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 text-xs font-semibold px-2.5 py-0.5 rounded-full;
+  }
+  .badge-resolved {
+    @apply bg-brand-500/20 text-brand-300 border border-brand-500/30 text-xs font-semibold px-2.5 py-0.5 rounded-full;
+  }
+  .badge-cancelled {
+    @apply bg-gray-500/20 text-gray-400 border border-gray-500/30 text-xs font-semibold px-2.5 py-0.5 rounded-full;
+  }
+
+  /* Input */
+  .input {
+    @apply bg-surface-700 border border-surface-500 text-white placeholder-gray-500 
+           rounded-lg px-4 py-2.5 w-full focus:outline-none focus:border-brand-500 
+           transition-colors duration-200;
+  }
+
+  /* Glow text */
+  .text-glow {
+    text-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+  }
+
+  /* Pool bar */
+  .pool-bar-yes {
+    @apply bg-gradient-to-r from-yes-600 to-yes-400 rounded-l-full transition-all duration-700;
+  }
+  .pool-bar-no {
+    @apply bg-gradient-to-l from-no-600 to-no-400 rounded-r-full transition-all duration-700;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-surface-600 my-6;
+  }
+
+  /* Monospace data */
+  .mono {
+    @apply font-mono text-xs text-gray-400;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#g1)"/>
+  <!-- Crystal ball shape -->
+  <circle cx="50" cy="50" r="30" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  <ellipse cx="40" cy="40" rx="8" ry="5" fill="rgba(255,255,255,0.3)" transform="rotate(-30 40 40)"/>
+  <!-- Prediction bars -->
+  <rect x="36" y="64" width="8" height="14" rx="2" fill="#34d399"/>
+  <rect x="48" y="58" width="8" height="20" rx="2" fill="#818cf8"/>
+  <rect x="60" y="67" width="8" height="11" rx="2" fill="#f87171"/>
+</svg>
